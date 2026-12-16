@@ -521,6 +521,7 @@ public static class APHandler {
                     ArchipelagoPlugin.AddDisplayMessage(error, UnityEngine.Color.red);
                 }
                 foreach (ConnectionRefusedError error in failure.ErrorCodes) ArchipelagoPlugin.Logger.LogWarning($"    {error}");
+                APSession.Socket.DisconnectAsync();
                 return;
             }
 
